@@ -1,0 +1,13 @@
+node_modules/
+package.json
+package-lock.json
+.claude/
+build_preset.js
+
+# 元データ（公開リポジトリに含めない。データはindex.htmlに埋込済み）
+*.xlsx
+*.xls
+*.csv
+
+# 内部ドキュメント
+pets-first-analytics/
