@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>概要 | ペッツファースト 在舎分析ダッシュボード</title>
+    <meta
+      name="description"
+      content="ペッツファースト各店舗の在舎状況・平均在舎日数・出舎傾向を可視化するダッシュボード。"
+    />
+    <link rel="stylesheet" href="assets/css/common.css" />
+    <link rel="stylesheet" href="assets/css/dashboard.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a href="index.html" class="brand" aria-label="ペッツファースト ダッシュボード ホーム">
+          <span class="brand__mark" aria-hidden="true">P</span>
+          <span class="brand__name">ペッツファースト</span>
+          <span class="brand__sub">在舎分析ダッシュボード</span>
+        </a>
+        <nav class="global-nav" aria-label="グローバルナビゲーション">
+          <ul class="global-nav__list">
+            <li>
+              <a class="global-nav__link" href="index.html" aria-current="page">概要</a>
+            </li>
+            <li><a class="global-nav__link" href="stores.html">店舗別</a></li>
+            <li><a class="global-nav__link" href="animals.html">動物別</a></li>
+            <li><a class="global-nav__link" href="trends.html">推移</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main class="site-main stack" id="main">
+      <section aria-labelledby="page-title">
+        <ol class="breadcrumb" aria-label="パンくず">
+          <li><a href="index.html">ホーム</a></li>
+          <li aria-current="page">概要</li>
+        </ol>
+        <header class="page-header">
+          <div>
+            <h1 id="page-title" class="page-header__title">概要ダッシュボード</h1>
+            <p class="page-header__sub">
+              全店舗の在舎状況サマリ ・ 集計日: <time datetime="2026-04-25">2026年4月25日</time>
+            </p>
+          </div>
+          <p class="muted">対象: 全5店舗 / 全動物</p>
+        </header>
+      </section>
+
+      <section aria-label="主要指標" class="grid grid--kpi">
+        <article class="kpi">
+          <p class="kpi__label">総在舎数</p>
+          <p class="kpi__value">312<span class="kpi__unit">頭</span></p>
+          <p class="kpi__delta kpi__delta--up">▲ 14頭 (前週比)</p>
+        </article>
+        <article class="kpi">
+          <p class="kpi__label">平均在舎日数</p>
+          <p class="kpi__value">38.4<span class="kpi__unit">日</span></p>
+          <p class="kpi__delta kpi__delta--down">▼ 2.1日 (前週比 改善)</p>
+        </article>
+        <article class="kpi">
+          <p class="kpi__label">今月の出舎数</p>
+          <p class="kpi__value">187<span class="kpi__unit">頭</span></p>
+          <p class="kpi__delta kpi__delta--up">▲ 12.5% (前年同月比)</p>
+        </article>
+        <article class="kpi">
+          <p class="kpi__label">長期在舎 (60日以上)</p>
+          <p class="kpi__value">42<span class="kpi__unit">頭</span></p>
+          <p class="kpi__delta kpi__delta--flat">前週比 横ばい</p>
+        </article>
+      </section>
+
+      <section class="grid grid--2">
+        <article class="card" aria-labelledby="dist-title">
+          <h2 id="dist-title" class="card__title">
+            動物種別 在舎構成
+            <span class="card__sub">全312頭</span>
+          </h2>
+          <div class="stack-bar" role="img" aria-label="動物種別の在舎構成比">
+            <div class="stack-bar__seg c-dog" style="width: 46%"></div>
+            <div class="stack-bar__seg c-cat" style="width: 31%"></div>
+            <div class="stack-bar__seg c-rabbit" style="width: 9%"></div>
+            <div class="stack-bar__seg c-hamster" style="width: 7%"></div>
+            <div class="stack-bar__seg c-bird" style="width: 4%"></div>
+            <div class="stack-bar__seg c-other" style="width: 3%"></div>
+          </div>
+          <ul class="stack-legend">
+            <li><span class="stack-legend__chip c-dog"></span>犬 144頭 (46%)</li>
+            <li><span class="stack-legend__chip c-cat"></span>猫 97頭 (31%)</li>
+            <li><span class="stack-legend__chip c-rabbit"></span>うさぎ 28頭 (9%)</li>
+            <li><span class="stack-legend__chip c-hamster"></span>ハムスター 22頭 (7%)</li>
+            <li><span class="stack-legend__chip c-bird"></span>鳥 12頭 (4%)</li>
+            <li><span class="stack-legend__chip c-other"></span>その他 9頭 (3%)</li>
+          </ul>
+        </article>
+
+        <article class="card" aria-labelledby="store-title">
+          <h2 id="store-title" class="card__title">
+            店舗別 平均在舎日数
+            <span class="card__sub">単位: 日</span>
+          </h2>
+          <div class="bar-chart">
+            <div class="bar-row">
+              <span class="bar-row__label">渋谷店</span>
+              <span class="bar-row__track">
+                <span class="bar-row__fill bar-row__fill--ok" style="--value: 56%"></span>
+              </span>
+              <span class="bar-row__value">28日</span>
+            </div>
+            <div class="bar-row">
+              <span class="bar-row__label">新宿店</span>
+              <span class="bar-row__track">
+                <span class="bar-row__fill" style="--value: 68%"></span>
+              </span>
+              <span class="bar-row__value">34日</span>
+            </div>
+            <div class="bar-row">
+              <span class="bar-row__label">横浜店</span>
+              <span class="bar-row__track">
+                <span class="bar-row__fill bar-row__fill--ok" style="--value: 62%"></span>
+              </span>
+              <span class="bar-row__value">31日</span>
+            </div>
+            <div class="bar-row">
+              <span class="bar-row__label">大阪梅田店</span>
+              <span class="bar-row__track">
+                <span class="bar-row__fill bar-row__fill--warn" style="--value: 84%"></span>
+              </span>
+              <span class="bar-row__value">42日</span>
+            </div>
+            <div class="bar-row">
+              <span class="bar-row__label">名古屋栄店</span>
+              <span class="bar-row__track">
+                <span class="bar-row__fill bar-row__fill--danger" style="--value: 100%"></span>
+              </span>
+              <span class="bar-row__value">50日</span>
+            </div>
+          </div>
+          <p class="muted" style="margin-top: 1rem; font-size: 0.85rem">
+            目標値: 30日以下 (緑) / 警戒: 40日以上 (赤)
+          </p>
+        </article>
+      </section>
+
+      <section class="card" aria-labelledby="long-title">
+        <h2 id="long-title" class="card__title">
+          長期在舎 注意リスト
+          <a href="animals.html" class="card__sub">すべて見る →</a>
+        </h2>
+        <div class="table-wrap">
+          <table class="data-table">
+            <caption class="visually-hidden">在舎日数が60日を超える動物の一覧</caption>
+            <thead>
+              <tr>
+                <th scope="col">管理ID</th>
+                <th scope="col">種別</th>
+                <th scope="col">品種</th>
+                <th scope="col">店舗</th>
+                <th scope="col" class="num">在舎日数</th>
+                <th scope="col">ステータス</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>PF-2025-0421</td>
+                <td>犬</td>
+                <td>ミニチュアダックスフンド</td>
+                <td>名古屋栄店</td>
+                <td class="num">98</td>
+                <td><span class="tag tag--danger">要対応</span></td>
+              </tr>
+              <tr>
+                <td>PF-2025-0518</td>
+                <td>猫</td>
+                <td>スコティッシュフォールド</td>
+                <td>大阪梅田店</td>
+                <td class="num">87</td>
+                <td><span class="tag tag--danger">要対応</span></td>
+              </tr>
+              <tr>
+                <td>PF-2025-0602</td>
+                <td>犬</td>
+                <td>トイプードル</td>
+                <td>新宿店</td>
+                <td class="num">74</td>
+                <td><span class="tag tag--warn">経過観察</span></td>
+              </tr>
+              <tr>
+                <td>PF-2025-0615</td>
+                <td>うさぎ</td>
+                <td>ネザーランドドワーフ</td>
+                <td>名古屋栄店</td>
+                <td class="num">71</td>
+                <td><span class="tag tag--warn">経過観察</span></td>
+              </tr>
+              <tr>
+                <td>PF-2025-0707</td>
+                <td>犬</td>
+                <td>柴犬</td>
+                <td>横浜店</td>
+                <td class="num">63</td>
+                <td><span class="tag tag--warn">経過観察</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <p class="note">
+        <strong>お知らせ:</strong>
+        本ダッシュボードに表示しているデータはサンプルです。実データを表示する場合は各HTML内の値を差し替えてください。
+      </p>
+    </main>
+
+    <footer class="site-footer">
+      <small>© 2026 ペッツファースト 在舎分析ダッシュボード (sample)</small>
+    </footer>
+  </body>
+</html>
