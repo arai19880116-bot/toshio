@@ -1759,7 +1759,7 @@ const FILTER_SECTIONS = {
 
 function saveData() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(allPets));
-  localStorage.setItem(STATUS_KEY, JSON.stringify({ source: dataSource, updated: new Date().toISOString(), history: importHistory, dataVersion: 7 }));
+  localStorage.setItem(STATUS_KEY, JSON.stringify({ source: dataSource, updated: new Date().toISOString(), history: importHistory, dataVersion: 8 }));
   localStorage.setItem(STORE_MASTER_KEY, JSON.stringify(storeMaster));
   localStorage.setItem(SNAPSHOT_KEY, JSON.stringify(dailySnapshots));
 }
@@ -1772,7 +1772,7 @@ function loadData() {
   // バージョンチェック: 古いデータは強制クリア
   let storedVersion = 0;
   if (s) { try { storedVersion = JSON.parse(s).dataVersion || 0; } catch(e) {} }
-  if (storedVersion < 7 && typeof PRELOADED_DATA !== 'undefined' && PRELOADED_DATA.pets) {
+  if (storedVersion < 8 && typeof PRELOADED_DATA !== 'undefined' && PRELOADED_DATA.pets) {
     // 古いバージョンのデータ → プリロードデータで上書き
     allPets = PRELOADED_DATA.pets;
     dataSource = 'imported';
